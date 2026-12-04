@@ -22,6 +22,10 @@
     passedRatio: document.querySelector('[data-passed-ratio]'),
     donut: document.querySelector('[data-donut]'),
     statusGrid: document.querySelector('[data-status-grid]'),
+    tooltip: document.querySelector('[data-overview-tooltip]'),
+    tooltipLabel: document.querySelector('[data-tooltip-label]'),
+    tooltipCount: document.querySelector('[data-tooltip-count]'),
+    tooltipPercentage: document.querySelector('[data-tooltip-percentage]'),
     testerList: document.querySelector('[data-tester-list]'),
     table: document.querySelector('[data-run-table]'),
     progressFill: document.querySelector('[data-progress-fill]'),
@@ -113,21 +117,15 @@
     ui.lastUpdated.textContent = `Last updated: ${dashboard.generated_at.toLocaleString()}${age > STALE_AFTER_MS ? ' — Data may be outdated' : ''}`;
   }
 
-  function donutGradient(run) {
-    let cursor = 0;
-    const stops = [];
-    statuses.forEach(([key, , colour]) => {
-      const width = percentage(run.status[key], run.total_cases);
-      if (width > 0) stops.push(`${colour} ${cursor}% ${cursor + width}%`);
-      cursor += width;
-    });
-    return stops.length ? `conic-gradient(${stops.join(',')})` : '#aebbc7';
-  }
-
   function renderStatus(run) {
     ui.statusGrid.replaceChildren(...statuses.map(([key, label, colour]) => {
       const item = document.createElement('div');
       item.className = 'status-item';
+      item.dataset.status = key;
+      item.dataset.label = label;
+      item.dataset.count = String(run.status[key]);
+      item.dataset.percentage = String(percentage(run.status[key], run.total_cases));
+      item.tabIndex = 0;
       item.innerHTML = `<span class="status-dot"></span><div class="status-copy"><strong></strong><small></small></div><span class="status-count"></span>`;
       item.querySelector('.status-dot').style.background = colour;
       item.querySelector('strong').textContent = label;
@@ -135,6 +133,85 @@
       item.querySelector('.status-count').textContent = run.status[key];
       return item;
     }));
+  }
+
+  function renderDonut(run) {
+    ui.donut.querySelector('.donut-svg')?.remove();
+    const namespace = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(namespace, 'svg');
+    svg.setAttribute('class', 'donut-svg');
+    svg.setAttribute('viewBox', '0 0 190 190');
+    svg.setAttribute('aria-hidden', 'true');
+    let cursor = 0;
+
+    statuses.forEach(([key, , colour]) => {
+      const size = percentage(run.status[key], run.total_cases);
+      if (size <= 0) return;
+      const segment = document.createElementNS(namespace, 'circle');
+      segment.setAttribute('class', 'donut-segment');
+      segment.dataset.status = key;
+      segment.setAttribute('cx', '95');
+      segment.setAttribute('cy', '95');
+      segment.setAttribute('r', '73');
+      segment.setAttribute('pathLength', '100');
+      segment.setAttribute('stroke', colour);
+      segment.setAttribute('stroke-dasharray', `${size} ${100 - size}`);
+      segment.setAttribute('stroke-dashoffset', `${-cursor}`);
+      svg.append(segment);
+      cursor += size;
+    });
+
+    if (!svg.children.length) {
+      const empty = document.createElementNS(namespace, 'circle');
+      empty.setAttribute('class', 'donut-empty');
+      empty.setAttribute('cx', '95');
+      empty.setAttribute('cy', '95');
+      empty.setAttribute('r', '73');
+      svg.append(empty);
+    }
+    ui.donut.prepend(svg);
+  }
+
+  function bindOverviewInteractions() {
+    if (!ui.tooltip || !ui.tooltipLabel || !ui.tooltipCount || !ui.tooltipPercentage) return;
+    const items = Array.from(ui.statusGrid.querySelectorAll('.status-item'));
+    const segments = Array.from(ui.donut.querySelectorAll('.donut-segment'));
+    const positionTooltip = event => {
+      const offset = 14;
+      const width = ui.tooltip.offsetWidth || 160;
+      const height = ui.tooltip.offsetHeight || 90;
+      ui.tooltip.style.left = `${Math.min(event.clientX + offset, window.innerWidth - width - 8)}px`;
+      ui.tooltip.style.top = `${Math.min(event.clientY + offset, window.innerHeight - height - 8)}px`;
+    };
+    const show = (item, event) => {
+      if (!item) return;
+      items.forEach(entry => entry.classList.toggle('active', entry === item));
+      segments.forEach(segment => segment.classList.toggle('active', segment.dataset.status === item.dataset.status));
+      ui.tooltipLabel.textContent = item.dataset.label || '';
+      ui.tooltipCount.textContent = item.dataset.count || '0';
+      ui.tooltipPercentage.textContent = `${formatPercent(Number(item.dataset.percentage || 0))}`;
+      ui.tooltip.hidden = false;
+      positionTooltip(event);
+    };
+    const hide = () => {
+      items.forEach(item => item.classList.remove('active'));
+      segments.forEach(segment => segment.classList.remove('active'));
+      ui.tooltip.hidden = true;
+    };
+    const bind = (element, item) => {
+      element.addEventListener('mouseenter', event => show(item, event));
+      element.addEventListener('mousemove', positionTooltip);
+      element.addEventListener('mouseleave', hide);
+    };
+    items.forEach(item => {
+      bind(item, item);
+      item.addEventListener('focus', () => {
+        const bounds = item.getBoundingClientRect();
+        show(item, { clientX: bounds.right, clientY: bounds.bottom });
+      });
+      item.addEventListener('blur', hide);
+    });
+    segments.forEach(segment => bind(segment, items.find(item => item.dataset.status === segment.dataset.status)));
   }
 
   function renderTesters(run) {
@@ -176,12 +253,13 @@
     const passRate = percentage(run.status.passed, run.total_cases);
     ui.passRate.textContent = formatPercent(passRate);
     ui.passedRatio.textContent = `${run.status.passed} / ${run.total_cases} passed`;
-    ui.donut.style.background = donutGradient(run);
+    renderDonut(run);
     ui.donut.setAttribute('aria-label', `${run.run_name}: ${formatPercent(passRate)} pass rate`);
     const progress = percentage(run.executed_cases, run.total_cases);
     ui.progressFill.style.width = `${progress}%`;
     ui.progressText.textContent = `${run.executed_cases} / ${run.total_cases}`;
     renderStatus(run);
+    bindOverviewInteractions();
     renderTesters(run);
     renderTable();
     history.replaceState(null, '', `#run-${encodeURIComponent(run.run_id)}`);
