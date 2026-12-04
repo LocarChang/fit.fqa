@@ -9,6 +9,7 @@
     ['failed', 'Failed', '#eb4657'],
     ['blocked', 'Blocked', '#8e3bc5'],
     ['retest', 'Retest', '#ffad26'],
+    ['test_paused', 'Test Paused', '#f57a9a'],
     ['untested', 'Untested', '#aebbc7'],
     ['skipped', 'Skipped', '#4d91d7']
   ];

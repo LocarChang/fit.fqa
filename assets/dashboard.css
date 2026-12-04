@@ -8,6 +8,7 @@
   --failed: #eb4657;
   --blocked: #8e3bc5;
   --retest: #ffad26;
+  --test-paused: #f57a9a;
   --untested: #aebbc7;
   --skipped: #4d91d7;
 }

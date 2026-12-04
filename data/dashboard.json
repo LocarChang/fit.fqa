@@ -13,9 +13,9 @@
       "executed_time": "00:00:02",
       "total_cases": 4,
       "executed_cases": 1,
-      "status": { "passed": 1, "failed": 0, "blocked": 0, "retest": 0, "untested": 3, "skipped": 0 },
+      "status": { "passed": 1, "failed": 0, "blocked": 0, "retest": 0, "test_paused": 0, "untested": 3, "skipped": 0 },
       "testers": [
-        { "display_name": "locar", "total_cases": 4, "passed": 1, "failed": 0, "blocked": 0, "retest": 0, "untested": 3, "skipped": 0 }
+        { "display_name": "locar", "total_cases": 4, "passed": 1, "failed": 0, "blocked": 0, "retest": 0, "test_paused": 0, "untested": 3, "skipped": 0 }
       ]
     },
     {
@@ -29,10 +29,10 @@
       "executed_time": "00:00:54",
       "total_cases": 8,
       "executed_cases": 8,
-      "status": { "passed": 6, "failed": 1, "blocked": 1, "retest": 0, "untested": 0, "skipped": 0 },
+      "status": { "passed": 5, "failed": 1, "blocked": 1, "retest": 0, "test_paused": 1, "untested": 0, "skipped": 0 },
       "testers": [
-        { "display_name": "locar", "total_cases": 4, "passed": 3, "failed": 1, "blocked": 0, "retest": 0, "untested": 0, "skipped": 0 },
-        { "display_name": "Tony_Fan", "total_cases": 4, "passed": 3, "failed": 0, "blocked": 1, "retest": 0, "untested": 0, "skipped": 0 }
+        { "display_name": "locar", "total_cases": 4, "passed": 3, "failed": 1, "blocked": 0, "retest": 0, "test_paused": 0, "untested": 0, "skipped": 0 },
+        { "display_name": "Tony_Fan", "total_cases": 4, "passed": 2, "failed": 0, "blocked": 1, "retest": 0, "test_paused": 1, "untested": 0, "skipped": 0 }
       ]
     },
     {
@@ -46,9 +46,9 @@
       "executed_time": "00:00:02",
       "total_cases": 3,
       "executed_cases": 3,
-      "status": { "passed": 3, "failed": 0, "blocked": 0, "retest": 0, "untested": 0, "skipped": 0 },
+      "status": { "passed": 3, "failed": 0, "blocked": 0, "retest": 0, "test_paused": 0, "untested": 0, "skipped": 0 },
       "testers": [
-        { "display_name": "Jason_Wang", "total_cases": 3, "passed": 3, "failed": 0, "blocked": 0, "retest": 0, "untested": 0, "skipped": 0 }
+        { "display_name": "Jason_Wang", "total_cases": 3, "passed": 3, "failed": 0, "blocked": 0, "retest": 0, "test_paused": 0, "untested": 0, "skipped": 0 }
       ]
     }
   ]
