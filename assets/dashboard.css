@@ -52,7 +52,7 @@ h1 { margin: 0; font-size: 23px; color: #154B6D; }
 .donut-centre small { margin-top: 6px; font-size: 10px; }
 .status-grid { display: grid; grid-template-columns: repeat(2, minmax(200px, 1fr)); gap: 0 28px; }
 .status-item { display: grid; grid-template-columns: 10px 1fr auto; gap: 9px; align-items: start; min-height: 55px; padding: 10px 6px; border-bottom: 2px solid var(--line); cursor: default; transform-origin: left center; transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease; }
-.status-item:hover, .status-item:focus-visible, .status-item.active { z-index: 1; border-bottom-color: #6FE7FF; background: rgba(111,231,255,.09); box-shadow: 0 8px 18px rgba(0,0,0,.2); outline: none; transform: translateX(7px) scale(1.035); }
+.status-item:hover, .status-item:focus-visible, .status-item.active { z-index: 1; border-bottom-color: #6FE7FF; background: rgba(111,231,255,.09); box-shadow: 0 8px 18px rgba(0,0,0,.2); outline: none; transform: translateX(4px) scale(1.035); }
 .status-dot { width: 9px; height: 9px; margin-top: 4px; border-radius: 50%; }
 .status-copy strong { display: block; }
 .status-copy small { display: block; font-size: 10px; }
