@@ -57,16 +57,27 @@
     return typeof value === 'string' ? value : fallback;
   }
 
+  function statusValue(source, key) {
+    if (key !== 'test_paused') return number(source[key]);
+    return number(
+      source.test_paused
+      ?? source.testPaused
+      ?? source['test-paused']
+      ?? source['test paused']
+      ?? source.paused
+    );
+  }
+
   function normaliseRun(raw, index) {
     if (!raw || typeof raw !== 'object') throw new Error(`test_runs[${index}] must be an object.`);
     const status = raw.status && typeof raw.status === 'object' ? raw.status : {};
-    const normalStatus = Object.fromEntries(statuses.map(([key]) => [key, number(status[key])]));
+    const normalStatus = Object.fromEntries(statuses.map(([key]) => [key, statusValue(status, key)]));
     const statusTotal = Object.values(normalStatus).reduce((sum, value) => sum + value, 0);
     const totalCases = number(raw.total_cases, statusTotal);
     const executedCases = Math.min(number(raw.executed_cases, totalCases - normalStatus.untested), totalCases);
     const testers = Array.isArray(raw.testers) ? raw.testers.map((tester, testerIndex) => {
       if (!tester || typeof tester !== 'object') throw new Error(`testers[${testerIndex}] must be an object.`);
-      const testerStatus = Object.fromEntries(statuses.map(([key]) => [key, number(tester[key])]));
+      const testerStatus = Object.fromEntries(statuses.map(([key]) => [key, statusValue(tester, key)]));
       const testerTotal = number(tester.total_cases, Object.values(testerStatus).reduce((a, b) => a + b, 0));
       return {
         display_name: text(tester.display_name, `Tester ${testerIndex + 1}`),
