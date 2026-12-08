@@ -1,7 +1,41 @@
 {
     "schema_version": "1.0",
-    "generated_at": "2026-12-08T11:23:30+08:00",
+    "generated_at": "2026-12-08T11:33:33+08:00",
     "test_runs": [
+        {
+            "run_id": 65,
+            "run_name": "test plan Run 2026-12-08",
+            "project": "ADS4",
+            "plan_name": "test plan",
+            "build": "1",
+            "run_status": "Running",
+            "estimated_time": "00:00:12",
+            "executed_time": "00:00:12",
+            "total_cases": 1,
+            "executed_cases": 1,
+            "status": {
+                "passed": 1,
+                "failed": 0,
+                "blocked": 0,
+                "retest": 0,
+                "test_paused": 0,
+                "untested": 0,
+                "skipped": 0
+            },
+            "testers": [
+                {
+                    "display_name": "RD-Locar",
+                    "total_cases": 1,
+                    "passed": 1,
+                    "failed": 0,
+                    "blocked": 0,
+                    "retest": 0,
+                    "test_paused": 0,
+                    "untested": 0,
+                    "skipped": 0
+                }
+            ]
+        },
         {
             "run_id": 64,
             "run_name": "QAP-FW-Select 100 Run 2026-12-03(by Suite Order)",
